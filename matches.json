@@ -1,6 +1,6 @@
 {
   "source": "Sportmonks via GitHub Actions",
-  "lastSyncAtUtc": "2026-12-29T03:33:26.505Z",
+  "lastSyncAtUtc": "2026-12-29T12:13:53.101Z",
   "count": 17,
   "liveCount": 0,
   "matches": [
@@ -11,7 +11,7 @@
       "seasonId": "1836",
       "leagueId": "5",
       "startingAtUtc": "2026-12-29T08:15:00.000Z",
-      "status": "NS",
+      "status": "Finished",
       "type": "T20",
       "round": "16th Match",
       "league": "Big Bash League",
@@ -437,12 +437,96 @@
           "bowlingStyle": "legbreak",
           "captain": false,
           "wicketkeeper": false
+        },
+        {
+          "id": "35510",
+          "teamId": "51",
+          "name": "Liam Blackford",
+          "image": "https://cdn.sportmonks.com/images/cricket/placeholder.png",
+          "role": "Batsman",
+          "battingStyle": "right-hand-bat",
+          "bowlingStyle": "right-arm-fast-medium",
+          "captain": false,
+          "wicketkeeper": false
         }
       ],
-      "tossWinnerTeamId": null,
-      "elected": null,
-      "note": null,
-      "scoreboards": [],
+      "tossWinnerTeamId": "49",
+      "elected": "bowling",
+      "note": "Melbourne Stars won by 62 runs",
+      "scoreboards": [
+        {
+          "resource": "scoreboards",
+          "id": 222085,
+          "fixture_id": 70812,
+          "team_id": 51,
+          "type": "extra",
+          "scoreboard": "S1",
+          "wide": 8,
+          "noball_runs": 0,
+          "noball_balls": 0,
+          "bye": 0,
+          "leg_bye": 0,
+          "penalty": 0,
+          "total": 0,
+          "overs": 0,
+          "wickets": 0,
+          "updated_at": "2026-12-29T09:48:22.000000Z"
+        },
+        {
+          "resource": "scoreboards",
+          "id": 222086,
+          "fixture_id": 70812,
+          "team_id": 51,
+          "type": "total",
+          "scoreboard": "S1",
+          "wide": 0,
+          "noball_runs": 0,
+          "noball_balls": 0,
+          "bye": 0,
+          "leg_bye": 0,
+          "penalty": 0,
+          "total": 204,
+          "overs": 20,
+          "wickets": 4,
+          "updated_at": "2026-12-29T09:53:57.000000Z"
+        },
+        {
+          "resource": "scoreboards",
+          "id": 222091,
+          "fixture_id": 70812,
+          "team_id": 49,
+          "type": "extra",
+          "scoreboard": "S2",
+          "wide": 3,
+          "noball_runs": 0,
+          "noball_balls": 0,
+          "bye": 0,
+          "leg_bye": 0,
+          "penalty": 0,
+          "total": 0,
+          "overs": 0,
+          "wickets": 0,
+          "updated_at": "2026-12-29T11:33:24.000000Z"
+        },
+        {
+          "resource": "scoreboards",
+          "id": 222092,
+          "fixture_id": 70812,
+          "team_id": 49,
+          "type": "total",
+          "scoreboard": "S2",
+          "wide": 0,
+          "noball_runs": 0,
+          "noball_balls": 0,
+          "bye": 0,
+          "leg_bye": 0,
+          "penalty": 0,
+          "total": 142,
+          "overs": 18.2,
+          "wickets": 10,
+          "updated_at": "2026-12-29T11:34:20.000000Z"
+        }
+      ],
       "lineupStatus": "unavailable",
       "officialLineup": [],
       "expectedXI": null,
@@ -1301,6 +1385,17 @@
           "role": "Batsman",
           "battingStyle": "right-hand-bat",
           "bowlingStyle": "legbreak",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "id": "35510",
+          "teamId": "51",
+          "name": "Liam Blackford",
+          "image": "https://cdn.sportmonks.com/images/cricket/placeholder.png",
+          "role": "Batsman",
+          "battingStyle": "right-hand-bat",
+          "bowlingStyle": "right-arm-fast-medium",
           "captain": false,
           "wicketkeeper": false
         }
@@ -3268,6 +3363,17 @@
           "bowlingStyle": "legbreak",
           "captain": false,
           "wicketkeeper": false
+        },
+        {
+          "id": "35510",
+          "teamId": "51",
+          "name": "Liam Blackford",
+          "image": "https://cdn.sportmonks.com/images/cricket/placeholder.png",
+          "role": "Batsman",
+          "battingStyle": "right-hand-bat",
+          "bowlingStyle": "right-arm-fast-medium",
+          "captain": false,
+          "wicketkeeper": false
         }
       ],
       "visitorSquad": [
@@ -5031,6 +5137,17 @@
           "role": "Batsman",
           "battingStyle": "right-hand-bat",
           "bowlingStyle": "legbreak",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "id": "35510",
+          "teamId": "51",
+          "name": "Liam Blackford",
+          "image": "https://cdn.sportmonks.com/images/cricket/placeholder.png",
+          "role": "Batsman",
+          "battingStyle": "right-hand-bat",
+          "bowlingStyle": "right-arm-fast-medium",
           "captain": false,
           "wicketkeeper": false
         }
@@ -7396,6 +7513,17 @@
           "role": "Batsman",
           "battingStyle": "right-hand-bat",
           "bowlingStyle": "legbreak",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "id": "35510",
+          "teamId": "51",
+          "name": "Liam Blackford",
+          "image": "https://cdn.sportmonks.com/images/cricket/placeholder.png",
+          "role": "Batsman",
+          "battingStyle": "right-hand-bat",
+          "bowlingStyle": "right-arm-fast-medium",
           "captain": false,
           "wicketkeeper": false
         }
