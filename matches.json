@@ -1,7 +1,7 @@
 {
   "source": "Sportmonks via GitHub Actions",
-  "lastSyncAtUtc": "2026-12-30T22:43:39.290Z",
-  "count": 16,
+  "lastSyncAtUtc": "2026-12-31T03:32:59.954Z",
+  "count": 17,
   "liveCount": 0,
   "matches": [
     {
@@ -6985,6 +6985,428 @@
           "role": "Allrounder",
           "battingStyle": "right-hand-bat",
           "bowlingStyle": "legbreak-googly",
+          "captain": false,
+          "wicketkeeper": false
+        }
+      ],
+      "tossWinnerTeamId": null,
+      "elected": null,
+      "note": null,
+      "scoreboards": [],
+      "lineupStatus": "unavailable",
+      "officialLineup": [],
+      "expectedXI": null,
+      "probableXI": null
+    },
+    {
+      "id": "70830",
+      "source": "sportmonks",
+      "isLive": false,
+      "seasonId": "1836",
+      "leagueId": "5",
+      "startingAtUtc": "2027-01-13T08:15:00.000Z",
+      "status": "NS",
+      "type": "T20",
+      "round": "34th Match",
+      "league": "Big Bash League",
+      "venue": "Perth Stadium",
+      "localTeam": {
+        "id": "52",
+        "name": "Perth Scorchers",
+        "code": "PS",
+        "image": "https://cdn.sportmonks.com/images/cricket/teams/20/52.png"
+      },
+      "visitorTeam": {
+        "id": "50",
+        "name": "Melbourne Renegades",
+        "code": "MR",
+        "image": "https://cdn.sportmonks.com/images/cricket/teams/18/50.png"
+      },
+      "localSquad": [
+        {
+          "id": "3890",
+          "teamId": "52",
+          "name": "Zak Crawley",
+          "image": "https://cdn.sportmonks.com/images/cricket/players/18/3890.png",
+          "role": "Batsman",
+          "battingStyle": "right-hand-bat",
+          "bowlingStyle": "right-arm-offbreak",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "id": "10131",
+          "teamId": "52",
+          "name": "Cooper Connolly",
+          "image": "https://cdn.sportmonks.com/images/cricket/players/19/10131.png",
+          "role": "Allrounder",
+          "battingStyle": "left-hand-bat",
+          "bowlingStyle": "slow-left-arm-orthodox",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "id": "5192",
+          "teamId": "52",
+          "name": "Aaron Hardie",
+          "image": "https://cdn.sportmonks.com/images/cricket/players/8/5192.png",
+          "role": "Allrounder",
+          "battingStyle": "right-hand-bat",
+          "bowlingStyle": "right-arm-fast-medium",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "id": "31",
+          "teamId": "52",
+          "name": "Mitchell Marsh",
+          "image": "https://cdn.sportmonks.com/images/cricket/players/31/31.png",
+          "role": "Allrounder",
+          "battingStyle": "right-hand-bat",
+          "bowlingStyle": "right-arm-fast-medium",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "id": "620",
+          "teamId": "52",
+          "name": "Ashton Turner",
+          "image": "https://cdn.sportmonks.com/images/cricket/players/12/620.png",
+          "role": "Allrounder",
+          "battingStyle": "right-hand-bat",
+          "bowlingStyle": "right-arm-offbreak",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "id": "19518",
+          "teamId": "52",
+          "name": "Calvin Harrison",
+          "image": "https://cdn.sportmonks.com/images/cricket/placeholder.png",
+          "role": "Allrounder",
+          "battingStyle": "right-hand-bat",
+          "bowlingStyle": "legbreak-googly",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "id": "60461",
+          "teamId": "52",
+          "name": "Will Malajczuk",
+          "image": "https://cdn.sportmonks.com/images/cricket/placeholder.png",
+          "role": "Allrounder",
+          "battingStyle": "right-hand-bat",
+          "bowlingStyle": "right-arm-fast-medium",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "id": "52457",
+          "teamId": "52",
+          "name": "Joel Curtis",
+          "image": "https://cdn.sportmonks.com/images/cricket/placeholder.png",
+          "role": "Wicketkeeper",
+          "battingStyle": "right-hand-bat",
+          "bowlingStyle": null,
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "id": "23",
+          "teamId": "52",
+          "name": "Ashton Agar",
+          "image": "https://cdn.sportmonks.com/images/cricket/players/23/23.png",
+          "role": "Bowler",
+          "battingStyle": "left-hand-bat",
+          "bowlingStyle": "slow-left-arm-orthodox",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "id": "45446",
+          "teamId": "52",
+          "name": "Mahli Beardman",
+          "image": "https://cdn.sportmonks.com/images/cricket/players/6/45446.png",
+          "role": "Bowler",
+          "battingStyle": "right-hand-bat",
+          "bowlingStyle": "right-arm-fast-medium",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "id": "24816",
+          "teamId": "52",
+          "name": "Brody Couch",
+          "image": "https://cdn.sportmonks.com/images/cricket/players/16/24816.png",
+          "role": "Bowler",
+          "battingStyle": "left-hand-bat",
+          "bowlingStyle": "right-arm-fast-medium",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "id": "4850",
+          "teamId": "52",
+          "name": "Lance Morris",
+          "image": "https://cdn.sportmonks.com/images/cricket/players/18/4850.png",
+          "role": "Bowler",
+          "battingStyle": "right-hand-bat",
+          "bowlingStyle": "right-arm-fast",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "id": "628",
+          "teamId": "52",
+          "name": "Joel Paris",
+          "image": "https://cdn.sportmonks.com/images/cricket/players/20/628.png",
+          "role": "Bowler",
+          "battingStyle": "left-hand-bat",
+          "bowlingStyle": "left-arm-fast-medium",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "id": "198",
+          "teamId": "52",
+          "name": "Jhye Richardson",
+          "image": "https://cdn.sportmonks.com/images/cricket/players/6/198.png",
+          "role": "Bowler",
+          "battingStyle": "right-hand-bat",
+          "bowlingStyle": "right-arm-fast",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "id": "3848",
+          "teamId": "52",
+          "name": "Aneurin Donald",
+          "image": "https://cdn.sportmonks.com/images/cricket/players/8/3848.png",
+          "role": "Wicketkeeper",
+          "battingStyle": "right-hand-bat",
+          "bowlingStyle": "right-arm-offbreak",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "id": "60106",
+          "teamId": "52",
+          "name": "Albert Esterhuysen",
+          "image": "https://cdn.sportmonks.com/images/cricket/placeholder.png",
+          "role": "Allrounder",
+          "battingStyle": "right-hand-bat",
+          "bowlingStyle": "right-arm-fast-medium",
+          "captain": false,
+          "wicketkeeper": false
+        }
+      ],
+      "visitorSquad": [
+        {
+          "id": "44417",
+          "teamId": "50",
+          "name": "Josh Brown",
+          "image": "https://cdn.sportmonks.com/images/cricket/players/1/44417.png",
+          "role": "Batsman",
+          "battingStyle": "right-hand-bat",
+          "bowlingStyle": "right-arm-fast-medium",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "id": "45422",
+          "teamId": "50",
+          "name": "Harry Dixon",
+          "image": "https://cdn.sportmonks.com/images/cricket/players/14/45422.png",
+          "role": "Allrounder",
+          "battingStyle": "left-hand-bat",
+          "bowlingStyle": null,
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "id": "4949",
+          "teamId": "50",
+          "name": "Jake Fraser-McGurk",
+          "image": "https://cdn.sportmonks.com/images/cricket/players/21/4949.png",
+          "role": "Batsman",
+          "battingStyle": "right-hand-bat",
+          "bowlingStyle": "legbreak-googly",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "id": "5438",
+          "teamId": "50",
+          "name": "Caleb Jewell",
+          "image": "https://cdn.sportmonks.com/images/cricket/players/30/5438.png",
+          "role": "Batsman",
+          "battingStyle": "left-hand-bat",
+          "bowlingStyle": null,
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "id": "4814",
+          "teamId": "50",
+          "name": "Michael Bracewell",
+          "image": "https://cdn.sportmonks.com/images/cricket/players/14/4814.png",
+          "role": "Allrounder",
+          "battingStyle": "left-hand-bat",
+          "bowlingStyle": null,
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "id": "4952",
+          "teamId": "50",
+          "name": "Benjamin Manenti",
+          "image": "https://cdn.sportmonks.com/images/cricket/players/24/4952.png",
+          "role": "Allrounder",
+          "battingStyle": "right-hand-bat",
+          "bowlingStyle": "right-arm-offbreak",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "id": "57896",
+          "teamId": "50",
+          "name": "Oliver Peake",
+          "image": "https://cdn.sportmonks.com/images/cricket/players/8/57896.png",
+          "role": "Batsman",
+          "battingStyle": "left-hand-bat",
+          "bowlingStyle": "right-arm-offbreak",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "id": "427",
+          "teamId": "50",
+          "name": "Thomas Stewart Rogers",
+          "image": "https://cdn.sportmonks.com/images/cricket/players/11/427.png",
+          "role": "Allrounder",
+          "battingStyle": "left-hand-bat",
+          "bowlingStyle": "right-arm-fast-medium",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "id": "440",
+          "teamId": "50",
+          "name": "Will Sutherland",
+          "image": "https://cdn.sportmonks.com/images/cricket/players/24/440.png",
+          "role": "Allrounder",
+          "battingStyle": "right-hand-bat",
+          "bowlingStyle": "right-arm-fast-medium",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "id": "151",
+          "teamId": "50",
+          "name": "Jonny Bairstow",
+          "image": "https://cdn.sportmonks.com/images/cricket/players/23/151.png",
+          "role": "Wicketkeeper",
+          "battingStyle": "right-hand-bat",
+          "bowlingStyle": "right-arm-fast-medium",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "id": "60105",
+          "teamId": "50",
+          "name": "Michael Archer",
+          "image": "https://cdn.sportmonks.com/images/cricket/placeholder.png",
+          "role": "Bowler",
+          "battingStyle": "right-hand-bat",
+          "bowlingStyle": "right-arm-fast-medium",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "id": "626",
+          "teamId": "50",
+          "name": "Jason Behrendorff",
+          "image": "https://cdn.sportmonks.com/images/cricket/players/18/626.png",
+          "role": "Bowler",
+          "battingStyle": "right-hand-bat",
+          "bowlingStyle": "left-arm-fast-medium",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "id": "24",
+          "teamId": "50",
+          "name": "Brendan Doggett",
+          "image": "https://cdn.sportmonks.com/images/cricket/players/24/24.png",
+          "role": "Bowler",
+          "battingStyle": "right-hand-bat",
+          "bowlingStyle": "right-arm-fast-medium",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "id": "24432",
+          "teamId": "50",
+          "name": "Samuel Elliott",
+          "image": "https://cdn.sportmonks.com/images/cricket/placeholder.png",
+          "role": "Bowler",
+          "battingStyle": "right-hand-bat",
+          "bowlingStyle": "right-arm-fast-medium",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "id": "57617",
+          "teamId": "50",
+          "name": "Callum Stow",
+          "image": "https://cdn.sportmonks.com/images/cricket/placeholder.png",
+          "role": "Allrounder",
+          "battingStyle": null,
+          "bowlingStyle": null,
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "id": "237",
+          "teamId": "50",
+          "name": "Mustafizur Rahman",
+          "image": "https://cdn.sportmonks.com/images/cricket/players/13/237.png",
+          "role": "Bowler",
+          "battingStyle": "left-hand-bat",
+          "bowlingStyle": "left-arm-fast-medium",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "id": "61983",
+          "teamId": "50",
+          "name": "Matt Hennig",
+          "image": "https://cdn.sportmonks.com/images/cricket/placeholder.png",
+          "role": "Allrounder",
+          "battingStyle": "right-hand-bat",
+          "bowlingStyle": "right-arm-fast-medium",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "id": "39",
+          "teamId": "50",
+          "name": "Chris Lynn",
+          "image": "https://cdn.sportmonks.com/images/cricket/players/7/39.png",
+          "role": "Batsman",
+          "battingStyle": "right-hand-bat",
+          "bowlingStyle": "slow-left-arm-orthodox",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "id": "13437",
+          "teamId": "50",
+          "name": "Harry Manenti",
+          "image": "https://cdn.sportmonks.com/images/cricket/players/29/13437.png",
+          "role": "Batsman",
+          "battingStyle": "right-hand-bat",
+          "bowlingStyle": "right-arm-fast-medium",
           "captain": false,
           "wicketkeeper": false
         }
