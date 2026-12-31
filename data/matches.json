@@ -1,6 +1,6 @@
 {
   "source": "Sportmonks via GitHub Actions",
-  "lastSyncAtUtc": "2026-12-31T12:04:53.583Z",
+  "lastSyncAtUtc": "2026-12-31T20:07:16.676Z",
   "count": 17,
   "liveCount": 0,
   "matches": [
@@ -976,7 +976,7 @@
       "type": "T20",
       "round": "20th Match",
       "league": "Big Bash League",
-      "venue": "Brisbane Cricket Ground",
+      "venue": "The Gabba",
       "localTeam": {
         "id": "48",
         "name": "Brisbane Heat",
