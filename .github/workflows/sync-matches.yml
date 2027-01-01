@@ -35,9 +35,7 @@ jobs:
           now=datetime.now(timezone.utc)
           start=(now-timedelta(days=2)).strftime("%Y-%m-%d")
           end=(now+timedelta(days=14)).strftime("%Y-%m-%d")
-          fx=get(f"/fixtures/between/{start}/{end}",{"include":inc}).get("data",[])
-          if not fx:
-              fx=get("/fixtures",{"include":inc,"filter[starting_at]":start}).get("data",[])
+          fx=get("/fixtures",{"include":inc,"filter[starts_between]":start+","+end}).get("data",[])
           lv=get("/livescores",{"include":inc}).get("data",[])
           out=[]
           for f in fx+lv:
