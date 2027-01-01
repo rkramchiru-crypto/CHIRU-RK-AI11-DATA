@@ -32,9 +32,13 @@ jobs:
           def d(x):
               return x.get("data",x) if isinstance(x,dict) else x
           inc="localteam,visitorteam,venue,league,lineup,runs"
-          fx=get("/fixtures",{"include":inc}).get("data",[])
-          lv=get("/livescores",{"include":inc}).get("data",[])
           now=datetime.now(timezone.utc)
+          start=(now-timedelta(days=2)).strftime("%Y-%m-%d")
+          end=(now+timedelta(days=14)).strftime("%Y-%m-%d")
+          fx=get(f"/fixtures/between/{start}/{end}",{"include":inc}).get("data",[])
+          if not fx:
+              fx=get("/fixtures",{"include":inc,"filter[starting_at]":start}).get("data",[])
+          lv=get("/livescores",{"include":inc}).get("data",[])
           out=[]
           for f in fx+lv:
               try: st=datetime.fromisoformat(str(f.get("starting_at")).replace("Z","+00:00"))
@@ -50,6 +54,7 @@ jobs:
           for m in out: seen[m["fixtureId"]]=m
           out=sorted(seen.values(),key=lambda x:x["startingAt"])[:60]
           json.dump({"updated_at":now.isoformat(),"matches":out},open("app-matches.json","w"),indent=1)
+          print("Range:",start,"to",end)
           print("Fixtures:",len(fx),"Livescores:",len(lv),"AppMatches:",len(out))
           for m in out: print("MATCH |",m["startingAt"],"|",m["team1Code"],"vs",m["team2Code"],"|",m["league"],"|",m["status"],"| lineup",len(m["lineup1"]),len(m["lineup2"]))
           PY
