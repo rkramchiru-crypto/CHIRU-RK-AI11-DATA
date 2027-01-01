@@ -13,47 +13,50 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
       - name: Fetch matches from Sportmonks
         env:
           SPORTMONKS_API_TOKEN: ${{ secrets.SPORTMONKS_API_TOKEN }}
         run: |
           python3 - << 'PY'
           import os, json, urllib.request, urllib.parse, urllib.error
-          from datetime import datetime, timezone
-
-          token = os.environ["SPORTMONKS_API_TOKEN"].strip()
-          base = "https://cricket.sportmonks.com/api/v2.0"
-
-          def get(path, params):
-              params["api_token"] = token
-              url = base + path + "?" + urllib.parse.urlencode(params)
+          from datetime import datetime, timezone, timedelta
+          token=os.environ["SPORTMONKS_API_TOKEN"].strip()
+          base="https://cricket.sportmonks.com/api/v2.0"
+          def get(p,params):
+              params["api_token"]=token
+              u=base+p+"?"+urllib.parse.urlencode(params)
               try:
-                  with urllib.request.urlopen(url, timeout=30) as r:
-                      return json.loads(r.read().decode())
+                  with urllib.request.urlopen(u,timeout=30) as r: return json.loads(r.read().decode())
               except urllib.error.HTTPError as e:
-                  print("ERROR", path, e.code, e.read().decode()[:500])
-                  return {"data": []}
-
-          include = "localteam,visitorteam,venue,league,lineup,runs"
-          fixtures = get("/fixtures", {"include": include})
-          livescores = get("/livescores", {"include": include})
-
-          out = {
-              "updated_at": datetime.now(timezone.utc).isoformat(),
-              "fixtures": fixtures.get("data", []),
-              "livescores": livescores.get("data", []),
-          }
-          with open("matches.json", "w") as f:
-              json.dump(out, f)
-          print("Fixtures:", len(out["fixtures"]))
-          print("Livescores:", len(out["livescores"]))
+                  print("ERROR",p,e.code,e.read().decode()[:300]); return {"data":[]}
+          def d(x):
+              return x.get("data",x) if isinstance(x,dict) else x
+          inc="localteam,visitorteam,venue,league,lineup,runs"
+          fx=get("/fixtures",{"include":inc}).get("data",[])
+          lv=get("/livescores",{"include":inc}).get("data",[])
+          now=datetime.now(timezone.utc)
+          out=[]
+          for f in fx+lv:
+              try: st=datetime.fromisoformat(str(f.get("starting_at")).replace("Z","+00:00"))
+              except: continue
+              if st < now-timedelta(days=2): continue
+              t1=d(f.get("localteam") or {}) or {}; t2=d(f.get("visitorteam") or {}) or {}
+              vn=d(f.get("venue") or {}) or {}; lg=d(f.get("league") or {}) or {}
+              lu=d(f.get("lineup") or []) or []
+              def players(tid):
+                  return [{"name":p.get("fullname") or p.get("name"),"captain":bool(p.get("captain")),"wicketkeeper":bool(p.get("wicketkeeper")),"substitute":bool(p.get("substitute")),"position":p.get("position")} for p in lu if p.get("team_id")==tid]
+              out.append({"fixtureId":f.get("id"),"team1":t1.get("name"),"team1Code":t1.get("code"),"team2":t2.get("name"),"team2Code":t2.get("code"),"league":lg.get("name"),"venue":vn.get("name"),"city":vn.get("city"),"startingAt":f.get("starting_at"),"status":f.get("status"),"type":f.get("type"),"lineup1":players(f.get("localteam_id")),"lineup2":players(f.get("visitorteam_id")),"updatedAt":now.isoformat()})
+          seen={}
+          for m in out: seen[m["fixtureId"]]=m
+          out=sorted(seen.values(),key=lambda x:x["startingAt"])[:60]
+          json.dump({"updated_at":now.isoformat(),"matches":out},open("app-matches.json","w"),indent=1)
+          print("Fixtures:",len(fx),"Livescores:",len(lv),"AppMatches:",len(out))
+          for m in out: print("MATCH |",m["startingAt"],"|",m["team1Code"],"vs",m["team2Code"],"|",m["league"],"|",m["status"],"| lineup",len(m["lineup1"]),len(m["lineup2"]))
           PY
-
-      - name: Save matches.json
+      - name: Save app-matches.json
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@github.com"
-          git add matches.json
-          git diff --cached --quiet || git commit -m "Auto sync matches"
+          git add app-matches.json
+          git diff --cached --quiet || git commit -m "Auto sync app matches"
           git push
