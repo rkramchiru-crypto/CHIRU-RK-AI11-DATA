@@ -20,18 +20,45 @@ jobs:
           today = datetime.date.today()
           start = (today - datetime.timedelta(days=2)).isoformat()
           end = (today + datetime.timedelta(days=14)).isoformat()
-          params = urllib.parse.urlencode({
-              "api_token": token,
-              "include": "localteam,visitorteam,league,lineup,venue",
-              "filter[starts_between]": f"{start},{end}",
-          })
-          url = "https://cricket.sportmonks.com/api/v2.0/fixtures?" + params
-          with urllib.request.urlopen(url) as r:
-              data = json.load(r)
+          def get(path, extra=None):
+              q = {"api_token": token}
+              if extra: q.update(extra)
+              url = "https://cricket.sportmonks.com/api/v2.0/" + path + "?" + urllib.parse.urlencode(q)
+              with urllib.request.urlopen(url) as r:
+                  return json.load(r)
+          data = get("fixtures", {"include": "localteam,visitorteam,league,lineup,venue", "filter[starts_between]": f"{start},{end}"})
           def unwrap(x):
               return x.get("data", x) if isinstance(x, dict) else x
           def code(name):
               return "".join(w[0] for w in (name or "?").split()[:3]).upper()
+          def clean(p):
+              pos = unwrap(p.get("position")) or {}
+              if isinstance(pos, dict): pos = pos.get("name", "")
+              lu = p.get("lineup") or {}
+              img = p.get("image_path") or ""
+              if "placeholder" in img: img = ""
+              return {"name": p.get("fullname") or p.get("name") or "", "position": pos or "", "image_path": img,
+                      "captain": bool(lu.get("captain")) if isinstance(lu, dict) else False,
+                      "wicketkeeper": bool(lu.get("wicketkeeper")) if isinstance(lu, dict) else False}
+          squad_cache = {}
+          def squad(team_id, season_id):
+              key = (team_id, season_id)
+              if key in squad_cache: return squad_cache[key]
+              out = []
+              try:
+                  d = get(f"teams/{team_id}/squad/{season_id}")
+                  rows = unwrap(d) or []
+                  if isinstance(rows, dict): rows = [rows]
+                  for row in rows:
+                      p = unwrap(row.get("player")) if isinstance(row, dict) else None
+                      if not isinstance(p, dict) or not p.get("fullname"): p = row
+                      if isinstance(p, dict) and (p.get("fullname") or p.get("name")):
+                          out.append(clean(p))
+                  print("SQUAD", team_id, season_id, len(out))
+              except Exception as e:
+                  print("SQUAD FAIL", team_id, season_id, e)
+              squad_cache[key] = out
+              return out
           matches = []
           for f in data.get("data", []):
               t1 = unwrap(f.get("localteam")) or {}
@@ -39,51 +66,36 @@ jobs:
               league = (unwrap(f.get("league")) or {}).get("name", "")
               venue = (unwrap(f.get("venue")) or {}).get("name", "")
               lineup = unwrap(f.get("lineup")) or []
-              if isinstance(lineup, dict):
-                  lineup = [lineup]
-              print("DEBUG", t1.get("code"), t2.get("code"), "lineup", len(lineup))
-              if lineup:
-                  print("DEBUG sample", json.dumps(lineup[0])[:500])
+              if isinstance(lineup, dict): lineup = [lineup]
               def team_of(p):
                   lu = p.get("lineup") or {}
                   return p.get("team_id") or (lu.get("team_id") if isinstance(lu, dict) else None)
-              def players(team_id):
-                  out = []
-                  for p in lineup:
-                      if not isinstance(p, dict) or team_of(p) != team_id:
-                          continue
-                      pos = unwrap(p.get("position")) or {}
-                      if isinstance(pos, dict):
-                          pos = pos.get("name", "")
-                      lu = p.get("lineup") or {}
-                      out.append({
-                          "name": p.get("fullname") or p.get("name") or "",
-                          "position": pos or "",
-                          "image_path": p.get("image_path") or "",
-                          "captain": bool(lu.get("captain")) if isinstance(lu, dict) else False,
-                          "wicketkeeper": bool(lu.get("wicketkeeper")) if isinstance(lu, dict) else False,
-                      })
-                  return out
-              l1, l2 = players(t1.get("id")), players(t2.get("id"))
+              l1 = [clean(p) for p in lineup if isinstance(p, dict) and team_of(p) == t1.get("id")]
+              l2 = [clean(p) for p in lineup if isinstance(p, dict) and team_of(p) == t2.get("id")]
+              is_xi = len(l1) >= 11 and len(l2) >= 11
+              if not is_xi:
+                  s1 = squad(t1.get("id"), f.get("season_id"))
+                  s2 = squad(t2.get("id"), f.get("season_id"))
+                  if s1: l1 = s1
+                  if s2: l2 = s2
               matches.append({
-                  "fixtureId": str(f.get("id")), "league": league, "type": f.get("type", ""),
-                  "venue": venue, "team1": t1.get("name", ""), "team1Code": t1.get("code") or code(t1.get("name")),
+                  "fixtureId": str(f.get("id")), "league": league, "type": f.get("type", ""), "venue": venue,
+                  "team1": t1.get("name", ""), "team1Code": t1.get("code") or code(t1.get("name")),
                   "team2": t2.get("name", ""), "team2Code": t2.get("code") or code(t2.get("name")),
                   "startingAt": f.get("starting_at", ""), "status": f.get("status", ""),
-                  "lineup1": l1, "lineup2": l2, "isPlayingXI": len(l1) >= 11 and len(l2) >= 11,
+                  "lineup1": l1, "lineup2": l2, "isPlayingXI": is_xi,
               })
           out = {"matches": matches, "lastUpdated": datetime.datetime.now(datetime.timezone.utc).isoformat(), "source": "Sportmonks"}
           for name in ["app-matches.json", "matches.json"]:
-              with open(name, "w") as fh:
-                  json.dump(out, fh, indent=2)
+              with open(name, "w") as fh: json.dump(out, fh, indent=2)
           print("matches", len(matches))
           for m in matches:
-              print(m["team1Code"], "vs", m["team2Code"], len(m["lineup1"]), len(m["lineup2"]))
+              print(m["team1Code"], "vs", m["team2Code"], len(m["lineup1"]), len(m["lineup2"]), "XI" if m["isPlayingXI"] else "SQUAD")
           PY
       - name: Commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add app-matches.json matches.json
-          git diff --cached --quiet || git commit -m "Sync matches with player photos"
+          git diff --cached --quiet || git commit -m "Sync squad and player photos"
           git push
