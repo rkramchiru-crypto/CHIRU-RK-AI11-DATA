@@ -15,65 +15,72 @@ jobs:
           SPORTMONKS_API_TOKEN: ${{ secrets.SPORTMONKS_API_TOKEN }}
         run: |
           python3 - << 'PY'
-          import os, json, urllib.request, urllib.parse, urllib.error
-          from datetime import datetime, timezone, timedelta
-          token=os.environ["SPORTMONKS_API_TOKEN"].strip()
-          base="https://cricket.sportmonks.com/api/v2.0"
-          def get(p,params=None):
-              params=params or {}; params["api_token"]=token
-              u=base+p+"?"+urllib.parse.urlencode(params)
-              try:
-                  with urllib.request.urlopen(u,timeout=30) as r: return json.loads(r.read().decode())
-              except urllib.error.HTTPError as e:
-                  print("ERROR",p,e.code,e.read().decode()[:200]); return {"data":[]}
-          def d(x): return x.get("data",x) if isinstance(x,dict) else x
-          def pos(p):
-              v=p.get("position"); return v.get("name") if isinstance(v,dict) else v
-          now=datetime.now(timezone.utc)
-          start=(now-timedelta(days=2)).strftime("%Y-%m-%d"); end=(now+timedelta(days=14)).strftime("%Y-%m-%d")
-          inc="localteam,visitorteam,venue,league,lineup"
-          fx=get("/fixtures",{"include":inc,"filter[starts_between]":start+","+end}).get("data",[])
-          lv=get("/livescores",{"include":inc}).get("data",[])
-          cache={}
-          def season_squad(tid,sid):
-              k=(tid,sid)
-              if k in cache: return cache[k]
-              r=get(f"/teams/{tid}/squad/{sid}")
-              sq=d(r) or []
-              if isinstance(sq,dict): sq=d(sq.get("squad") or []) or []
-              players=[{"name":p.get("fullname") or p.get("name"),"position":pos(p),"battingStyle":p.get("battingstyle"),"bowlingStyle":p.get("bowlingstyle")} for p in sq if isinstance(p,dict) and (p.get("fullname") or p.get("name"))]
-              cache[k]=players; return players
-          out=[]
-          for f in fx+lv:
-              try: st=datetime.fromisoformat(str(f.get("starting_at")).replace("Z","+00:00"))
-              except: continue
-              if st < now-timedelta(days=2): continue
-              t1=d(f.get("localteam") or {}) or {}; t2=d(f.get("visitorteam") or {}) or {}
-              vn=d(f.get("venue") or {}) or {}; lg=d(f.get("league") or {}) or {}
-              lu=d(f.get("lineup") or []) or []
-              def players(tid):
-                  res=[]
-                  for p in lu:
-                      piv=p.get("pivot") or {}
-                      if p.get("team_id")==tid or piv.get("team_id")==tid:
-                          res.append({"name":p.get("fullname") or p.get("name"),"captain":bool(piv.get("captain") or p.get("captain")),"wicketkeeper":bool(piv.get("wicketkeeper") or p.get("wicketkeeper")),"substitute":bool(piv.get("substitute")),"position":pos(p)})
-                  return res
-              l1=players(f.get("localteam_id")); l2=players(f.get("visitorteam_id"))
-              sid=f.get("season_id")
-              s1=l1 or season_squad(f.get("localteam_id"),sid)
-              s2=l2 or season_squad(f.get("visitorteam_id"),sid)
-              out.append({"fixtureId":f.get("id"),"seasonId":sid,"team1":t1.get("name"),"team1Code":t1.get("code"),"team2":t2.get("name"),"team2Code":t2.get("code"),"league":lg.get("name"),"venue":vn.get("name"),"city":vn.get("city"),"startingAt":f.get("starting_at"),"status":f.get("status"),"type":f.get("type"),"lineup1":s1,"lineup2":s2,"isPlayingXI":bool(l1 and l2),"updatedAt":now.isoformat()})
-          seen={}
-          for m in out: seen[m["fixtureId"]]=m
-          out=sorted(seen.values(),key=lambda x:x["startingAt"])[:60]
-          json.dump({"updated_at":now.isoformat(),"matches":out},open("app-matches.json","w"),indent=1)
-          print("AppMatches:",len(out))
-          for m in out: print("MATCH |",m["startingAt"],"|",m["team1Code"],"vs",m["team2Code"],"|",m["league"],"| squad",len(m["lineup1"]),len(m["lineup2"]))
+          import os, json, urllib.request, urllib.parse, datetime
+          token = os.environ["SPORTMONKS_API_TOKEN"]
+          today = datetime.date.today()
+          start = (today - datetime.timedelta(days=2)).isoformat()
+          end = (today + datetime.timedelta(days=14)).isoformat()
+          params = urllib.parse.urlencode({
+              "api_token": token,
+              "include": "localteam,visitorteam,league,lineup,venue",
+              "filter[starts_between]": f"{start},{end}",
+          })
+          url = "https://cricket.sportmonks.com/api/v2.0/fixtures?" + params
+          with urllib.request.urlopen(url) as r:
+              data = json.load(r)
+          def code(name):
+              return "".join(w[0] for w in (name or "?").split()[:3]).upper()
+          matches = []
+          for f in data.get("data", []):
+              t1 = (f.get("localteam") or {}).get("data") or {}
+              t2 = (f.get("visitorteam") or {}).get("data") or {}
+              league = ((f.get("league") or {}).get("data") or {}).get("name", "")
+              venue = ((f.get("venue") or {}).get("data") or {}).get("name", "")
+              lineup = ((f.get("lineup") or {}).get("data")) or []
+              def players(team_id):
+                  out = []
+                  for p in lineup:
+                      if p.get("team_id") != team_id:
+                          continue
+                      pos = p.get("position") or {}
+                      if isinstance(pos, dict):
+                          pos = (pos.get("data") or pos).get("name", "")
+                      out.append({
+                          "name": p.get("fullname") or p.get("name") or "",
+                          "position": pos or "",
+                          "image_path": p.get("image_path") or "",
+                          "captain": bool((p.get("lineup") or {}).get("captain")),
+                          "wicketkeeper": bool((p.get("lineup") or {}).get("wicketkeeper")),
+                      })
+                  return out
+              l1, l2 = players(t1.get("id")), players(t2.get("id"))
+              matches.append({
+                  "fixtureId": str(f.get("id")),
+                  "league": league,
+                  "type": f.get("type", ""),
+                  "venue": venue,
+                  "team1": t1.get("name", ""),
+                  "team1Code": t1.get("code") or code(t1.get("name")),
+                  "team2": t2.get("name", ""),
+                  "team2Code": t2.get("code") or code(t2.get("name")),
+                  "startingAt": f.get("starting_at", ""),
+                  "status": f.get("status", ""),
+                  "lineup1": l1,
+                  "lineup2": l2,
+                  "isPlayingXI": len(l1) >= 11 and len(l2) >= 11,
+              })
+          out = {"matches": matches, "lastUpdated": datetime.datetime.utcnow().isoformat() + "Z", "source": "Sportmonks"}
+          for name in ["app-matches.json", "matches.json"]:
+              with open(name, "w") as fh:
+                  json.dump(out, fh, indent=2)
+          print("matches", len(matches))
+          for m in matches:
+              print(m["team1Code"], "vs", m["team2Code"], len(m["lineup1"]), len(m["lineup2"]))
           PY
-      - name: Save app-matches.json
+      - name: Commit
         run: |
-          git config user.name "github-actions"
-          git config user.email "github-actions@github.com"
-          git add app-matches.json
-          git diff --cached --quiet || git commit -m "Auto sync app matches"
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add app-matches.json matches.json
+          git diff --cached --quiet || git commit -m "Sync matches with player photos"
           git push
