@@ -50,14 +50,14 @@
         {
           "name": "Jerrssis Wadia",
           "position": "Allrounder",
-          "image_path": "https://cdn.sportmonks.com/images/cricket/placeholder.png",
+          "image_path": "",
           "captain": false,
           "wicketkeeper": false
         },
         {
           "name": "Lachlan Bangs",
           "position": "Allrounder",
-          "image_path": "https://cdn.sportmonks.com/images/cricket/placeholder.png",
+          "image_path": "",
           "captain": false,
           "wicketkeeper": false
         },
@@ -115,7 +115,7 @@
         {
           "name": "Blake Macdonald",
           "position": "Batsman",
-          "image_path": "https://cdn.sportmonks.com/images/cricket/placeholder.png",
+          "image_path": "",
           "captain": false,
           "wicketkeeper": false
         },
@@ -164,7 +164,7 @@
         {
           "name": "Liam Blackford",
           "position": "Batsman",
-          "image_path": "https://cdn.sportmonks.com/images/cricket/placeholder.png",
+          "image_path": "",
           "captain": false,
           "wicketkeeper": true
         },
@@ -263,7 +263,7 @@
         {
           "name": "Matt Hennig",
           "position": "Allrounder",
-          "image_path": "https://cdn.sportmonks.com/images/cricket/placeholder.png",
+          "image_path": "",
           "captain": false,
           "wicketkeeper": false
         },
@@ -321,7 +321,7 @@
         {
           "name": "Joel Davies",
           "position": "Allrounder",
-          "image_path": "https://cdn.sportmonks.com/images/cricket/placeholder.png",
+          "image_path": "",
           "captain": false,
           "wicketkeeper": false
         },
@@ -356,7 +356,7 @@
         {
           "name": "Jake Scott",
           "position": "Allrounder",
-          "image_path": "https://cdn.sportmonks.com/images/cricket/placeholder.png",
+          "image_path": "",
           "captain": false,
           "wicketkeeper": false
         }
@@ -378,7 +378,7 @@
         {
           "name": "Hugh Weibgen",
           "position": "Batsman",
-          "image_path": "https://cdn.sportmonks.com/images/cricket/placeholder.png",
+          "image_path": "",
           "captain": false,
           "wicketkeeper": false
         },
@@ -392,7 +392,7 @@
         {
           "name": "Tim Robinson",
           "position": "Batsman",
-          "image_path": "https://cdn.sportmonks.com/images/cricket/placeholder.png",
+          "image_path": "",
           "captain": false,
           "wicketkeeper": false
         },
@@ -552,8 +552,24 @@
       "team2Code": "PS",
       "startingAt": "2027-01-02T08:15:00.000000Z",
       "status": "NS",
-      "lineup1": [],
-      "lineup2": [],
+      "lineup1": [
+        {
+          "name": "Sydney Thunder",
+          "position": "",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/teams/22/54.png",
+          "captain": false,
+          "wicketkeeper": false
+        }
+      ],
+      "lineup2": [
+        {
+          "name": "Perth Scorchers",
+          "position": "",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/teams/20/52.png",
+          "captain": false,
+          "wicketkeeper": false
+        }
+      ],
       "isPlayingXI": false
     },
     {
@@ -567,8 +583,24 @@
       "team2Code": "AS",
       "startingAt": "2027-01-03T08:15:00.000000Z",
       "status": "NS",
-      "lineup1": [],
-      "lineup2": [],
+      "lineup1": [
+        {
+          "name": "Sydney Sixers",
+          "position": "",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/teams/21/53.png",
+          "captain": false,
+          "wicketkeeper": false
+        }
+      ],
+      "lineup2": [
+        {
+          "name": "Adelaide Strikers",
+          "position": "",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/teams/15/47.png",
+          "captain": false,
+          "wicketkeeper": false
+        }
+      ],
       "isPlayingXI": false
     },
     {
@@ -582,8 +614,24 @@
       "team2Code": "MR",
       "startingAt": "2027-01-04T07:05:00.000000Z",
       "status": "NS",
-      "lineup1": [],
-      "lineup2": [],
+      "lineup1": [
+        {
+          "name": "Melbourne Stars",
+          "position": "",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/teams/19/51.png",
+          "captain": false,
+          "wicketkeeper": false
+        }
+      ],
+      "lineup2": [
+        {
+          "name": "Melbourne Renegades",
+          "position": "",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/teams/18/50.png",
+          "captain": false,
+          "wicketkeeper": false
+        }
+      ],
       "isPlayingXI": false
     },
     {
@@ -597,8 +645,24 @@
       "team2Code": "BH",
       "startingAt": "2027-01-04T10:15:00.000000Z",
       "status": "NS",
-      "lineup1": [],
-      "lineup2": [],
+      "lineup1": [
+        {
+          "name": "Perth Scorchers",
+          "position": "",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/teams/20/52.png",
+          "captain": false,
+          "wicketkeeper": false
+        }
+      ],
+      "lineup2": [
+        {
+          "name": "Brisbane Heat",
+          "position": "",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/teams/16/48.png",
+          "captain": false,
+          "wicketkeeper": false
+        }
+      ],
       "isPlayingXI": false
     },
     {
@@ -612,8 +676,24 @@
       "team2Code": "SYT",
       "startingAt": "2027-01-05T08:15:00.000000Z",
       "status": "NS",
-      "lineup1": [],
-      "lineup2": [],
+      "lineup1": [
+        {
+          "name": "Hobart Hurricanes",
+          "position": "",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/teams/17/49.png",
+          "captain": false,
+          "wicketkeeper": false
+        }
+      ],
+      "lineup2": [
+        {
+          "name": "Sydney Thunder",
+          "position": "",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/teams/22/54.png",
+          "captain": false,
+          "wicketkeeper": false
+        }
+      ],
       "isPlayingXI": false
     },
     {
@@ -627,8 +707,24 @@
       "team2Code": "MR",
       "startingAt": "2027-01-06T08:15:00.000000Z",
       "status": "NS",
-      "lineup1": [],
-      "lineup2": [],
+      "lineup1": [
+        {
+          "name": "Adelaide Strikers",
+          "position": "",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/teams/15/47.png",
+          "captain": false,
+          "wicketkeeper": false
+        }
+      ],
+      "lineup2": [
+        {
+          "name": "Melbourne Renegades",
+          "position": "",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/teams/18/50.png",
+          "captain": false,
+          "wicketkeeper": false
+        }
+      ],
       "isPlayingXI": false
     },
     {
@@ -642,8 +738,24 @@
       "team2Code": "SS",
       "startingAt": "2027-01-07T08:15:00.000000Z",
       "status": "NS",
-      "lineup1": [],
-      "lineup2": [],
+      "lineup1": [
+        {
+          "name": "Melbourne Stars",
+          "position": "",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/teams/19/51.png",
+          "captain": false,
+          "wicketkeeper": false
+        }
+      ],
+      "lineup2": [
+        {
+          "name": "Sydney Sixers",
+          "position": "",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/teams/21/53.png",
+          "captain": false,
+          "wicketkeeper": false
+        }
+      ],
       "isPlayingXI": false
     },
     {
@@ -657,8 +769,24 @@
       "team2Code": "PS",
       "startingAt": "2027-01-08T08:15:00.000000Z",
       "status": "NS",
-      "lineup1": [],
-      "lineup2": [],
+      "lineup1": [
+        {
+          "name": "Brisbane Heat",
+          "position": "",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/teams/16/48.png",
+          "captain": false,
+          "wicketkeeper": false
+        }
+      ],
+      "lineup2": [
+        {
+          "name": "Perth Scorchers",
+          "position": "",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/teams/20/52.png",
+          "captain": false,
+          "wicketkeeper": false
+        }
+      ],
       "isPlayingXI": false
     },
     {
@@ -672,8 +800,24 @@
       "team2Code": "AS",
       "startingAt": "2027-01-09T08:15:00.000000Z",
       "status": "NS",
-      "lineup1": [],
-      "lineup2": [],
+      "lineup1": [
+        {
+          "name": "Hobart Hurricanes",
+          "position": "",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/teams/17/49.png",
+          "captain": false,
+          "wicketkeeper": false
+        }
+      ],
+      "lineup2": [
+        {
+          "name": "Adelaide Strikers",
+          "position": "",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/teams/15/47.png",
+          "captain": false,
+          "wicketkeeper": false
+        }
+      ],
       "isPlayingXI": false
     },
     {
@@ -687,8 +831,24 @@
       "team2Code": "PS",
       "startingAt": "2027-01-10T03:10:00.000000Z",
       "status": "NS",
-      "lineup1": [],
-      "lineup2": [],
+      "lineup1": [
+        {
+          "name": "Sydney Sixers",
+          "position": "",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/teams/21/53.png",
+          "captain": false,
+          "wicketkeeper": false
+        }
+      ],
+      "lineup2": [
+        {
+          "name": "Perth Scorchers",
+          "position": "",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/teams/20/52.png",
+          "captain": false,
+          "wicketkeeper": false
+        }
+      ],
       "isPlayingXI": false
     },
     {
@@ -702,8 +862,24 @@
       "team2Code": "BH",
       "startingAt": "2027-01-10T08:15:00.000000Z",
       "status": "NS",
-      "lineup1": [],
-      "lineup2": [],
+      "lineup1": [
+        {
+          "name": "Melbourne Renegades",
+          "position": "",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/teams/18/50.png",
+          "captain": false,
+          "wicketkeeper": false
+        }
+      ],
+      "lineup2": [
+        {
+          "name": "Brisbane Heat",
+          "position": "",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/teams/16/48.png",
+          "captain": false,
+          "wicketkeeper": false
+        }
+      ],
       "isPlayingXI": false
     },
     {
@@ -717,8 +893,24 @@
       "team2Code": "MLS",
       "startingAt": "2027-01-11T08:15:00.000000Z",
       "status": "NS",
-      "lineup1": [],
-      "lineup2": [],
+      "lineup1": [
+        {
+          "name": "Sydney Thunder",
+          "position": "",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/teams/22/54.png",
+          "captain": false,
+          "wicketkeeper": false
+        }
+      ],
+      "lineup2": [
+        {
+          "name": "Melbourne Stars",
+          "position": "",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/teams/19/51.png",
+          "captain": false,
+          "wicketkeeper": false
+        }
+      ],
       "isPlayingXI": false
     },
     {
@@ -732,8 +924,24 @@
       "team2Code": "HH",
       "startingAt": "2027-01-12T08:15:00.000000Z",
       "status": "NS",
-      "lineup1": [],
-      "lineup2": [],
+      "lineup1": [
+        {
+          "name": "Adelaide Strikers",
+          "position": "",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/teams/15/47.png",
+          "captain": false,
+          "wicketkeeper": false
+        }
+      ],
+      "lineup2": [
+        {
+          "name": "Hobart Hurricanes",
+          "position": "",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/teams/17/49.png",
+          "captain": false,
+          "wicketkeeper": false
+        }
+      ],
       "isPlayingXI": false
     },
     {
@@ -747,8 +955,24 @@
       "team2Code": "MR",
       "startingAt": "2027-01-13T08:15:00.000000Z",
       "status": "NS",
-      "lineup1": [],
-      "lineup2": [],
+      "lineup1": [
+        {
+          "name": "Perth Scorchers",
+          "position": "",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/teams/20/52.png",
+          "captain": false,
+          "wicketkeeper": false
+        }
+      ],
+      "lineup2": [
+        {
+          "name": "Melbourne Renegades",
+          "position": "",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/teams/18/50.png",
+          "captain": false,
+          "wicketkeeper": false
+        }
+      ],
       "isPlayingXI": false
     },
     {
@@ -762,8 +986,24 @@
       "team2Code": "HH",
       "startingAt": "2027-01-14T08:15:00.000000Z",
       "status": "NS",
-      "lineup1": [],
-      "lineup2": [],
+      "lineup1": [
+        {
+          "name": "Melbourne Stars",
+          "position": "",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/teams/19/51.png",
+          "captain": false,
+          "wicketkeeper": false
+        }
+      ],
+      "lineup2": [
+        {
+          "name": "Hobart Hurricanes",
+          "position": "",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/teams/17/49.png",
+          "captain": false,
+          "wicketkeeper": false
+        }
+      ],
       "isPlayingXI": false
     },
     {
@@ -777,11 +1017,27 @@
       "team2Code": "SYT",
       "startingAt": "2027-01-15T08:15:00.000000Z",
       "status": "NS",
-      "lineup1": [],
-      "lineup2": [],
+      "lineup1": [
+        {
+          "name": "Sydney Sixers",
+          "position": "",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/teams/21/53.png",
+          "captain": false,
+          "wicketkeeper": false
+        }
+      ],
+      "lineup2": [
+        {
+          "name": "Sydney Thunder",
+          "position": "",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/teams/22/54.png",
+          "captain": false,
+          "wicketkeeper": false
+        }
+      ],
       "isPlayingXI": false
     }
   ],
-  "lastUpdated": "2027-01-02T01:31:07.822716+00:00",
+  "lastUpdated": "2027-01-02T01:34:17.268658+00:00",
   "source": "Sportmonks"
 }
