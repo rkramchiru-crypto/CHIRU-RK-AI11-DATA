@@ -28,29 +28,36 @@ jobs:
           url = "https://cricket.sportmonks.com/api/v2.0/fixtures?" + params
           with urllib.request.urlopen(url) as r:
               data = json.load(r)
+          def unwrap(x):
+              if isinstance(x, dict):
+                  return x.get("data", x)
+              return x
           def code(name):
               return "".join(w[0] for w in (name or "?").split()[:3]).upper()
           matches = []
           for f in data.get("data", []):
-              t1 = (f.get("localteam") or {}).get("data") or {}
-              t2 = (f.get("visitorteam") or {}).get("data") or {}
-              league = ((f.get("league") or {}).get("data") or {}).get("name", "")
-              venue = ((f.get("venue") or {}).get("data") or {}).get("name", "")
-              lineup = ((f.get("lineup") or {}).get("data")) or []
+              t1 = unwrap(f.get("localteam")) or {}
+              t2 = unwrap(f.get("visitorteam")) or {}
+              league = (unwrap(f.get("league")) or {}).get("name", "")
+              venue = (unwrap(f.get("venue")) or {}).get("name", "")
+              lineup = unwrap(f.get("lineup")) or []
+              if isinstance(lineup, dict):
+                  lineup = [lineup]
               def players(team_id):
                   out = []
                   for p in lineup:
-                      if p.get("team_id") != team_id:
+                      if not isinstance(p, dict) or p.get("team_id") != team_id:
                           continue
-                      pos = p.get("position") or {}
+                      pos = unwrap(p.get("position")) or {}
                       if isinstance(pos, dict):
-                          pos = (pos.get("data") or pos).get("name", "")
+                          pos = pos.get("name", "")
+                      lu = p.get("lineup") or {}
                       out.append({
                           "name": p.get("fullname") or p.get("name") or "",
                           "position": pos or "",
                           "image_path": p.get("image_path") or "",
-                          "captain": bool((p.get("lineup") or {}).get("captain")),
-                          "wicketkeeper": bool((p.get("lineup") or {}).get("wicketkeeper")),
+                          "captain": bool(lu.get("captain")) if isinstance(lu, dict) else False,
+                          "wicketkeeper": bool(lu.get("wicketkeeper")) if isinstance(lu, dict) else False,
                       })
                   return out
               l1, l2 = players(t1.get("id")), players(t2.get("id"))
