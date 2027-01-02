@@ -11,9 +11,179 @@
       "team2Code": "MLS",
       "startingAt": "2026-12-31T08:15:00.000000Z",
       "status": "Finished",
-      "lineup1": [],
-      "lineup2": [],
-      "isPlayingXI": false
+      "lineup1": [
+        {
+          "name": "Matthew Short",
+          "position": "Allrounder",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/players/13/397.png",
+          "captain": true,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Ben Stokes",
+          "position": "Allrounder",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/players/30/158.png",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Mackenzie Harvey",
+          "position": "Batsman",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/players/25/441.png",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Liam Scott",
+          "position": "Allrounder",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/players/7/10119.png",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Mark Chapman",
+          "position": "Allrounder",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/players/11/203.png",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Jerrssis Wadia",
+          "position": "Allrounder",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/placeholder.png",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Lachlan Bangs",
+          "position": "Allrounder",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/placeholder.png",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Nathan McAndrew",
+          "position": "Bowler",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/players/20/1076.png",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Haris Rauf",
+          "position": "Bowler",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/players/8/4328.png",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Lloyd Pope",
+          "position": "Bowler",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/players/30/4862.png",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Jason Sangha",
+          "position": "Batsman",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/players/9/905.png",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Harry Nielsen",
+          "position": "Wicketkeeper",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/players/15/399.png",
+          "captain": false,
+          "wicketkeeper": true
+        }
+      ],
+      "lineup2": [
+        {
+          "name": "Macalister Wright",
+          "position": "Batsman",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/players/16/9936.png",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Hilton Cartwright",
+          "position": "Batsman",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/players/11/619.png",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Blake Macdonald",
+          "position": "Batsman",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/placeholder.png",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Matthew Spoors",
+          "position": "Batsman",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/players/1/36065.png",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Glenn Maxwell",
+          "position": "Allrounder",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/players/8/40.png",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Jamie Overton",
+          "position": "Bowler",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/players/3/3491.png",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Craig Overton",
+          "position": "Bowler",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/players/28/156.png",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Liam Hatcher",
+          "position": "Bowler",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/players/9/3401.png",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Peter Siddle",
+          "position": "Bowler",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/players/3/35.png",
+          "captain": true,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Liam Blackford",
+          "position": "Batsman",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/placeholder.png",
+          "captain": false,
+          "wicketkeeper": true
+        },
+        {
+          "name": "Finn Allen",
+          "position": "Batsman",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/players/31/10623.png",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Thomas Fraser Rogers",
+          "position": "Batsman",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/players/26/44474.png",
+          "captain": false,
+          "wicketkeeper": false
+        }
+      ],
+      "isPlayingXI": true
     },
     {
       "fixtureId": "70815",
@@ -26,9 +196,172 @@
       "team2Code": "SS",
       "startingAt": "2027-01-01T05:00:00.000000Z",
       "status": "Finished",
-      "lineup1": [],
-      "lineup2": [],
-      "isPlayingXI": false
+      "lineup1": [
+        {
+          "name": "Jake Fraser-McGurk",
+          "position": "Batsman",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/players/21/4949.png",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Josh Brown",
+          "position": "Batsman",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/players/1/44417.png",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Harry Dixon",
+          "position": "Allrounder",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/players/14/45422.png",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Jonny Bairstow",
+          "position": "Wicketkeeper",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/players/23/151.png",
+          "captain": false,
+          "wicketkeeper": true
+        },
+        {
+          "name": "Michael Bracewell",
+          "position": "Allrounder",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/players/14/4814.png",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Will Sutherland",
+          "position": "Allrounder",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/players/24/440.png",
+          "captain": true,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Harry Manenti",
+          "position": "Batsman",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/players/29/13437.png",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Benjamin Manenti",
+          "position": "Allrounder",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/players/24/4952.png",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Thomas Stewart Rogers",
+          "position": "Allrounder",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/players/11/427.png",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Matt Hennig",
+          "position": "Allrounder",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/placeholder.png",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Mustafizur Rahman",
+          "position": "Bowler",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/players/13/237.png",
+          "captain": false,
+          "wicketkeeper": false
+        }
+      ],
+      "lineup2": [
+        {
+          "name": "Tim Seifert",
+          "position": "Wicketkeeper",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/players/16/208.png",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Oliver Davies",
+          "position": "Batsman",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/players/21/10101.png",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Josh Philippe",
+          "position": "Wicketkeeper",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/players/16/624.png",
+          "captain": false,
+          "wicketkeeper": true
+        },
+        {
+          "name": "Lachlan Shaw",
+          "position": "Bowler",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/players/3/35555.png",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Jack Edwards",
+          "position": "Allrounder",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/players/17/881.png",
+          "captain": true,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Jordan Silk",
+          "position": "Batsman",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/players/16/944.png",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Joel Davies",
+          "position": "Allrounder",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/placeholder.png",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Ben Dwarshuis",
+          "position": "Bowler",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/players/28/1052.png",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Chris Jordan",
+          "position": "Bowler",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/players/17/145.png",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Hayden Kerr",
+          "position": "Allrounder",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/players/6/9894.png",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Sean Abbott",
+          "position": "Bowler",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/players/8/872.png",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Jake Scott",
+          "position": "Allrounder",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/placeholder.png",
+          "captain": false,
+          "wicketkeeper": false
+        }
+      ],
+      "isPlayingXI": true
     },
     {
       "fixtureId": "70816",
@@ -41,9 +374,172 @@
       "team2Code": "HH",
       "startingAt": "2027-01-01T08:15:00.000000Z",
       "status": "Finished",
-      "lineup1": [],
-      "lineup2": [],
-      "isPlayingXI": false
+      "lineup1": [
+        {
+          "name": "Hugh Weibgen",
+          "position": "Batsman",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/placeholder.png",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Usman Khawaja",
+          "position": "Batsman",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/players/28/28.png",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Tim Robinson",
+          "position": "Batsman",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/placeholder.png",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Nathan McSweeney",
+          "position": "Allrounder",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/players/29/10461.png",
+          "captain": true,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Marnus Labuschagne",
+          "position": "Batsman",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/players/29/29.png",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Bevon Jacobs",
+          "position": "Batsman",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/players/29/52445.png",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Max Bryant",
+          "position": "Batsman",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/players/21/405.png",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Tom Curran",
+          "position": "Bowling Allrounder",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/players/7/327.png",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Xavier Bartlett",
+          "position": "Bowler",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/players/19/947.png",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Spencer Johnson",
+          "position": "Bowler",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/players/15/911.png",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Callum Vidler",
+          "position": "Bowler",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/players/18/45458.png",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Jimmy Peirson",
+          "position": "Wicketkeeper",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/players/5/965.png",
+          "captain": false,
+          "wicketkeeper": true
+        }
+      ],
+      "lineup2": [
+        {
+          "name": "Shai Hope",
+          "position": "Wicketkeeper",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/players/13/109.png",
+          "captain": false,
+          "wicketkeeper": true
+        },
+        {
+          "name": "Will Prestwidge",
+          "position": "Bowler",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/players/18/36722.png",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Beau Webster",
+          "position": "Allrounder",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/players/22/438.png",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Ben McDermott",
+          "position": "Wicketkeeper",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/players/13/45.png",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Tim David",
+          "position": "Batsman",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/players/9/617.png",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Nikhil Chaudhary",
+          "position": "Bowler",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/players/9/53033.png",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Nick Hobson",
+          "position": "Batsman",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/players/1/5441.png",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Nathan Ellis",
+          "position": "Bowler",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/players/18/9906.png",
+          "captain": true,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Rishad Hossain",
+          "position": "Allrounder",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/players/8/9384.png",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Adam Zampa",
+          "position": "Bowler",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/players/12/44.png",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Billy Stanlake",
+          "position": "Bowler",
+          "image_path": "https://cdn.sportmonks.com/images/cricket/players/10/42.png",
+          "captain": false,
+          "wicketkeeper": false
+        }
+      ],
+      "isPlayingXI": true
     },
     {
       "fixtureId": "70817",
@@ -286,6 +782,6 @@
       "isPlayingXI": false
     }
   ],
-  "lastUpdated": "2027-01-02T01:28:09.445098Z",
+  "lastUpdated": "2027-01-02T01:31:07.822716+00:00",
   "source": "Sportmonks"
 }
