@@ -40,6 +40,15 @@ jobs:
               return {"name": p.get("fullname") or p.get("name") or "", "position": pos or "", "image_path": img,
                       "captain": bool(lu.get("captain")) if isinstance(lu, dict) else False,
                       "wicketkeeper": bool(lu.get("wicketkeeper")) if isinstance(lu, dict) else False}
+          def find_players(obj, found):
+              if isinstance(obj, dict):
+                  if obj.get("fullname") and ("image_path" in obj or "position" in obj):
+                      found[obj.get("id") or obj["fullname"]] = obj
+                  for v in obj.values():
+                      find_players(v, found)
+              elif isinstance(obj, list):
+                  for v in obj:
+                      find_players(v, found)
           squad_cache = {}
           def squad(team_id, season_id):
               key = (team_id, season_id)
@@ -47,13 +56,9 @@ jobs:
               out = []
               try:
                   d = get(f"teams/{team_id}/squad/{season_id}")
-                  rows = unwrap(d) or []
-                  if isinstance(rows, dict): rows = [rows]
-                  for row in rows:
-                      p = unwrap(row.get("player")) if isinstance(row, dict) else None
-                      if not isinstance(p, dict) or not p.get("fullname"): p = row
-                      if isinstance(p, dict) and (p.get("fullname") or p.get("name")):
-                          out.append(clean(p))
+                  found = {}
+                  find_players(d, found)
+                  out = [clean(p) for p in found.values()]
                   print("SQUAD", team_id, season_id, len(out))
               except Exception as e:
                   print("SQUAD FAIL", team_id, season_id, e)
