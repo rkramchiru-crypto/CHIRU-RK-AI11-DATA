@@ -29,9 +29,7 @@ jobs:
           with urllib.request.urlopen(url) as r:
               data = json.load(r)
           def unwrap(x):
-              if isinstance(x, dict):
-                  return x.get("data", x)
-              return x
+              return x.get("data", x) if isinstance(x, dict) else x
           def code(name):
               return "".join(w[0] for w in (name or "?").split()[:3]).upper()
           matches = []
@@ -43,10 +41,16 @@ jobs:
               lineup = unwrap(f.get("lineup")) or []
               if isinstance(lineup, dict):
                   lineup = [lineup]
+              print("DEBUG", t1.get("code"), t2.get("code"), "lineup", len(lineup))
+              if lineup:
+                  print("DEBUG sample", json.dumps(lineup[0])[:500])
+              def team_of(p):
+                  lu = p.get("lineup") or {}
+                  return p.get("team_id") or (lu.get("team_id") if isinstance(lu, dict) else None)
               def players(team_id):
                   out = []
                   for p in lineup:
-                      if not isinstance(p, dict) or p.get("team_id") != team_id:
+                      if not isinstance(p, dict) or team_of(p) != team_id:
                           continue
                       pos = unwrap(p.get("position")) or {}
                       if isinstance(pos, dict):
@@ -62,21 +66,13 @@ jobs:
                   return out
               l1, l2 = players(t1.get("id")), players(t2.get("id"))
               matches.append({
-                  "fixtureId": str(f.get("id")),
-                  "league": league,
-                  "type": f.get("type", ""),
-                  "venue": venue,
-                  "team1": t1.get("name", ""),
-                  "team1Code": t1.get("code") or code(t1.get("name")),
-                  "team2": t2.get("name", ""),
-                  "team2Code": t2.get("code") or code(t2.get("name")),
-                  "startingAt": f.get("starting_at", ""),
-                  "status": f.get("status", ""),
-                  "lineup1": l1,
-                  "lineup2": l2,
-                  "isPlayingXI": len(l1) >= 11 and len(l2) >= 11,
+                  "fixtureId": str(f.get("id")), "league": league, "type": f.get("type", ""),
+                  "venue": venue, "team1": t1.get("name", ""), "team1Code": t1.get("code") or code(t1.get("name")),
+                  "team2": t2.get("name", ""), "team2Code": t2.get("code") or code(t2.get("name")),
+                  "startingAt": f.get("starting_at", ""), "status": f.get("status", ""),
+                  "lineup1": l1, "lineup2": l2, "isPlayingXI": len(l1) >= 11 and len(l2) >= 11,
               })
-          out = {"matches": matches, "lastUpdated": datetime.datetime.utcnow().isoformat() + "Z", "source": "Sportmonks"}
+          out = {"matches": matches, "lastUpdated": datetime.datetime.now(datetime.timezone.utc).isoformat(), "source": "Sportmonks"}
           for name in ["app-matches.json", "matches.json"]:
               with open(name, "w") as fh:
                   json.dump(out, fh, indent=2)
